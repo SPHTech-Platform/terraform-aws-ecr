@@ -7,10 +7,16 @@ on:
       - edited
       - synchronize
 
+permissions:
+  contents: read
+
 jobs:
   main:
     name: Validate PR title
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+      statuses: write # wip: true sets a commit status
     steps:
       # Please look up the latest version from
       # https://github.com/amannn/action-semantic-pull-request/releases
